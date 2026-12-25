@@ -10,7 +10,8 @@
   };
   const fmt = (v) => v.toFixed(v < 10 ? 2 : 1);
   const store = {
-    get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+    // The second name is what this project was called at first, so early runs are not lost.
+    get: (k) => { try { return localStorage.getItem(k) ?? localStorage.getItem(k.replace('flickwise', 'sensfit')); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
   };
 
@@ -20,7 +21,7 @@
    * Runs are only combined if the DPI is the same.
    */
   let history = [];
-  try { history = JSON.parse(store.get('sensfit-history')) || []; } catch { /* start empty */ }
+  try { history = JSON.parse(store.get('flickwise-history')) || []; } catch { /* start empty */ }
   const FORMAT = 3; // goes up when the rounds change; older rounds cannot be compared, so leave them out
   history = history.filter((r) => r.format === FORMAT);
   const usable = (d) => history.filter((r) => r.dpi === d);
@@ -34,17 +35,17 @@
   const nameTheme = () => { $('theme').textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; $('preview').src = window.SensRoom.preview(1520, 560); };
   $('theme').addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    store.set('sensfit-theme', root.dataset.theme); nameTheme();
+    store.set('flickwise-theme', root.dataset.theme); nameTheme();
   });
   nameTheme();
 
   /* ---------- setup ---------- */
-  $('dpi').value = store.get('sensfit-dpi') || 800;
+  $('dpi').value = store.get('flickwise-dpi') || 800;
   function dpi() {
     const v = Number($('dpi').value);
     const ok = v >= 100 && v <= 32000;
     $('dpi-error').hidden = ok;
-    if (ok) store.set('sensfit-dpi', v); else $('dpi').focus();
+    if (ok) store.set('flickwise-dpi', v); else $('dpi').focus();
     return ok ? v : null;
   }
 
@@ -69,23 +70,23 @@
 
   if (!I.canLock || !matchMedia('(any-pointer: fine)').matches) {
     $('raw-status').className = 'status warn';
-    $('raw-status').innerHTML = '<strong>! You need a mouse.</strong> SensFit works on a computer with a mouse, not on a phone or tablet.';
+    $('raw-status').innerHTML = '<strong>! You need a mouse.</strong> Flickwise works on a computer with a mouse, not on a phone or tablet.';
     $('start').disabled = $('check').disabled = true;
   }
 
   // The game whose numbers are shown big. All games are in the table either way.
   $('game').innerHTML = M.GAMES.map((g) => `<option value="${g.id}">${g.name}</option>`).join('');
-  $('game').value = store.get('sensfit-game') || 'valorant';
+  $('game').value = store.get('flickwise-game') || 'valorant';
   if (!$('game').value) $('game').value = 'valorant';
-  $('game').addEventListener('change', () => store.set('sensfit-game', $('game').value));
+  $('game').addEventListener('change', () => store.set('flickwise-game', $('game').value));
   const game = () => M.GAMES.find((g) => g.id === $('game').value);
 
-  $('sound').checked = G.sound.on = store.get('sensfit-sound') !== 'off';
-  $('sound').addEventListener('change', () => { G.sound.on = $('sound').checked; store.set('sensfit-sound', G.sound.on ? 'on' : 'off'); });
+  $('sound').checked = G.sound.on = store.get('flickwise-sound') !== 'off';
+  $('sound').addEventListener('change', () => { G.sound.on = $('sound').checked; store.set('flickwise-sound', G.sound.on ? 'on' : 'off'); });
 
   // Simple graphics: for slow computers, or if the room looks wrong.
   $('graphics').value = window.SensRoom.mode;
-  $('graphics').addEventListener('change', () => { store.set('sensfit-graphics', $('graphics').value); location.reload(); });
+  $('graphics').addEventListener('change', () => { store.set('flickwise-graphics', $('graphics').value); location.reload(); });
   if (window.SensRoom.failed) $('graphics-note').textContent = 'The detailed room does not display correctly on this computer, so the simple one is on.';
 
   /* ---------- the test ---------- */
@@ -156,7 +157,7 @@
     playing = false;
     I.unlock();
     history = [...history, ...rounds];
-    store.set('sensfit-history', JSON.stringify(history));
+    store.set('flickwise-history', JSON.stringify(history));
     renderResults(all(), d);
     show('results');
   }
@@ -178,7 +179,7 @@
   $('quit').addEventListener('click', () => { runId++; playing = false; show(quitTo); });
   $('again').addEventListener('click', () => show('setup'));
   $('fresh').addEventListener('click', () => {
-    history = []; store.set('sensfit-history', '[]'); G.tune.last = null;
+    history = []; store.set('flickwise-history', '[]'); G.tune.last = null;
     showSaved(); show('setup');
   });
   $('see').addEventListener('click', () => {
@@ -202,13 +203,13 @@
   function showTry(rounds, d, r, w) {
     shown = { rounds, d, r, w };
     $('mine-label').textContent = `Sensitivity you use now in ${game().name}`;
-    $('mine').value = store.get(`sensfit-mine-${game().id}`) || '';
+    $('mine').value = store.get(`flickwise-mine-${game().id}`) || '';
     say('');
   }
   // [recommended, current] in degrees per count. The second is missing if the box is empty.
   function pair() {
     const v = Number($('mine').value), g = game();
-    store.set(`sensfit-mine-${g.id}`, v > 0 ? v : '');
+    store.set(`flickwise-mine-${g.id}`, v > 0 ? v : '');
     return v > 0 ? [shown.r.best, v * g.yaw] : [shown.r.best];
   }
   async function enterRange() {
@@ -384,5 +385,5 @@
     });
   }
 
-  window.sensfit = { renderResults, show }; // handy from the console and used by tests
+  window.flickwise = { renderResults, show }; // handy from the console and used by tests
 })();

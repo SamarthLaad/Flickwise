@@ -347,9 +347,9 @@ void main() {
 
   /* ---------- choose one ---------- */
   let canvas = document.getElementById('range'), room = null, wanted = 'detailed', failed = false;
-  try { wanted = localStorage.getItem('sensfit-graphics') || 'detailed'; } catch { /* private mode */ }
+  try { wanted = localStorage.getItem('flickwise-graphics') || 'detailed'; } catch { /* private mode */ }
   if (wanted === 'detailed') {
-    try { room = detailed(canvas); } catch (e) { console.warn('SensFit: detailed room failed.', e); }
+    try { room = detailed(canvas); } catch (e) { console.warn('Flickwise: detailed room failed.', e); }
     failed = !room;
   }
   const mode = room ? 'detailed' : 'simple';

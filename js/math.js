@@ -1,5 +1,5 @@
 /*
- * math.js - every formula in SensFit. No drawing, no mouse, no page: numbers in, numbers out.
+ * math.js - every formula in Flickwise. No drawing, no mouse, no page: numbers in, numbers out.
  * Works in the browser (global SensMath) and in Node (for tests/).
  *
  * The unit used everywhere is DEGREES PER COUNT (dpc): how far the camera turns

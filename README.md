@@ -1,10 +1,10 @@
-# SensFit
+# Flickwise
 
-**If you've ever played Valorant, CS2 or any FPS, you know aim is everything, and the wrong sensitivity holds it back.** SensFit finds the mouse sensitivity you aim best with, in about five minutes, free, in your browser.
+**If you've ever played Valorant, CS2 or any FPS, you know aim is everything, and the wrong sensitivity holds it back.** Flickwise finds the mouse sensitivity you aim best with, in about five minutes, free, in your browser.
 
-**Try it: https://samarthlaad.github.io/sensfit/**
+**Try it: https://samarthlaad.github.io/flickwise/**
 
-Sensitivity converters tell you what your current number is in another game. SensFit helps you find the number in the first place. You make small corrections, flick to far targets and track a moving one while the sensitivity secretly changes between rounds. It then recommends a setting for Valorant, CS2, Apex Legends, Overwatch 2 and Fortnite, each scored for how that game plays, and shows why.
+Sensitivity converters tell you what your current number is in another game. Flickwise helps you find the number in the first place. You make small corrections, flick to far targets and track a moving one while the sensitivity secretly changes between rounds. It then recommends a setting for Valorant, CS2, Apex Legends, Overwatch 2 and Fortnite, each scored for how that game plays, and shows why.
 
 ## Run it
 
@@ -27,7 +27,7 @@ These weights are a judgement about how the games play, not a measurement. Flick
 
 **3. Best sensitivity.** A parabola is fitted to score against ln(sensitivity). Its lowest point is the recommendation. The range is every sensitivity where the curve could still be flat, given how noisy your rounds were (Fieller's method, 80% level). Runs are saved in the browser and fitted together, so playing again narrows it.
 
-**4. Instinct check.** A flick is one fast throw followed by small corrections made by eye. SensFit finds where the throw ends from the drop in mouse speed. It uses the big flicks only. Landing at 33° when the target was at 30° suggests the sensitivity is about 10% too high for your instinct. This helps choose the last four rounds and is shown as a second opinion.
+**4. Instinct check.** A flick is one fast throw followed by small corrections made by eye. Flickwise finds where the throw ends from the drop in mouse speed. It uses the big flicks only. Landing at 33° when the target was at 30° suggests the sensitivity is about 10% too high for your instinct. This helps choose the last four rounds and is shown as a second opinion.
 
 **5. Conversion.** Games turn the camera by a fixed angle per mouse count:
 
@@ -49,7 +49,7 @@ Neither changes the recommendation.
 
 ## Raw input
 
-Mouse acceleration would spoil the results, so SensFit asks the browser for raw input with `requestPointerLock({ unadjustedMovement: true })`. If the browser refuses or ignores the request, the page says so and explains how to turn acceleration off.
+Mouse acceleration would spoil the results, so Flickwise asks the browser for raw input with `requestPointerLock({ unadjustedMovement: true })`. If the browser refuses or ignores the request, the page says so and explains how to turn acceleration off.
 
 ## Graphics
 
@@ -59,7 +59,7 @@ The room is drawn by a small ray caster in `js/room.js`: for every pixel it work
 
 - The maths is tested on simulated players, not yet on a group of real ones.
 - People adapt to what they already use, so results lean towards your current sensitivity.
-- Some people aim about equally well across a wide range. SensFit then says there is no clear best, and tests a wider spread next time.
+- Some people aim about equally well across a wide range. Flickwise then says there is no clear best, and tests a wider spread next time.
 - One run is noisy. Two or three runs give a noticeably narrower range.
 - Use the computer and mouse you play on. A Mac and a Windows PC can report very different movement.
 - Zoomed and scoped sensitivity is not covered.
