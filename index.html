@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SensFit: find your FPS sensitivity</title>
+<meta name="description" content="A five-minute aim test that finds the mouse sensitivity you aim best with, for Valorant, CS2 and more.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23d8401b'/><path d='M8 4v8M4 8h8' stroke='white' stroke-width='1.6'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('sensfit-theme') || 'dark'; } catch {}</script>
+</head>
+<body>
+<button type="button" id="theme" class="quiet">Light mode</button>
+<main id="setup">
+  <h1>Find the sensitivity you aim best with</h1>
+  <p class="lead">Make small corrections, flick and track targets for about five minutes. SensFit changes the sensitivity between rounds, then tells you which one to use in Valorant, CS2 and other shooters.</p>
+  <p><strong>Use the same computer and mouse you play on.</strong> Results from a different computer or a trackpad will be wrong.</p>
+
+  <img id="preview" alt="The practice room you will aim in" width="1520" height="560">
+
+  <section class="fields">
+    <div><label for="game">Your main game</label><select id="game"></select></div>
+    <div><label for="dpi">Your mouse DPI</label>
+    <input id="dpi" type="number" inputmode="numeric" min="100" max="32000" step="50">
+    <p class="hint">It's in your mouse's software. If you've never changed it, 800 is a common default.</p>
+    <p id="dpi-error" class="error" hidden>Enter a DPI between 100 and 32000.</p></div>
+    <div><label for="graphics">Graphics</label>
+    <select id="graphics"><option value="detailed">Detailed room</option><option value="simple">Simple room</option></select>
+    <p id="graphics-note" class="hint">Choose simple if the room looks wrong or stutters.</p></div>
+  </section>
+
+  <section>
+    <div class="row">
+      <button type="button" id="check" class="quiet">Check my browser</button>
+    </div>
+    <div id="raw-status" class="status">Checks whether this browser can read your mouse without acceleration.</div>
+  </section>
+
+  <label class="check"><input type="checkbox" id="sound"> Hit sounds</label>
+
+  <button type="button" id="start">Start the test</button>
+  <button type="button" id="see" class="quiet" hidden>See my results</button>
+  <p id="saved" class="hint" hidden></p>
+  <p class="hint">Sit how you normally play. Press F11 first for full screen, and Esc to pause.</p>
+</main>
+
+<div id="play" hidden>
+  <canvas id="range"></canvas>
+  <svg id="crosshair" viewBox="-14 -14 28 28" aria-hidden="true"><path d="M-11 0h7M4 0h7M0-11v7M0 4v7"/><path d="M-11 0h7M4 0h7M0-11v7M0 4v7"/></svg>
+  <div id="hud">
+    <span id="hud-round"></span>
+    <strong id="hud-title"></strong>
+    <span id="hud-text"></span>
+    <i id="hud-count"></i>
+  </div>
+  <div id="track"><div id="bar"></div></div>
+  <div id="pause" hidden>
+    <p id="pause-text"></p>
+    <button type="button" id="resume">Continue</button>
+    <button type="button" id="quit" class="quiet">Quit</button>
+  </div>
+</div>
+
+<main id="results" hidden>
+  <p class="label" id="best-label"></p>
+  <p id="best"></p>
+  <p class="lead" id="best-range"></p>
+  <p class="hint" id="best-cm"></p>
+  <p class="hint" id="run-count"></p>
+
+  <section id="try">
+    <h2>Try it out</h2>
+    <p>Practice freely at this sensitivity, or let a blind test decide between it and the one you use now.</p>
+    <label for="mine" id="mine-label"></label>
+    <input id="mine" type="number" inputmode="decimal" min="0" step="any">
+    <div class="row">
+      <button type="button" id="practice">Practice</button>
+      <button type="button" id="blind" class="quiet">Blind test (2 minutes)</button>
+    </div>
+    <p class="hint">In the blind test you play two rounds with each, without being told which is which.</p>
+    <div id="try-result" class="status" aria-live="polite"></div>
+  </section>
+
+  <h2>In your games</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Game</th><th scope="col">Set it to</th><th scope="col">Likely range</th><th scope="col">Full turn</th></tr></thead>
+    <tbody id="games"></tbody>
+  </table></div>
+
+  <p class="hint">Each game is scored for how it plays, so the same hand movement can differ between games. Fewer centimetres for a full turn means a faster sensitivity.</p>
+
+  <h2>Why this number</h2>
+  <ul id="why"></ul>
+  <p class="label" id="chart-title">How much worse you aimed at each sensitivity</p>
+  <div id="chart"></div>
+  <p class="hint">Each dot is one round and the line is the trend. The shaded part, if there is one, is your likely range.</p>
+
+  <details>
+    <summary>See every round</summary>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Sensitivity</th><th scope="col">Full turn</th><th scope="col">Small flick</th><th scope="col">Big flick</th><th scope="col">Misses</th><th scope="col">Tracking error</th><th scope="col">On target</th><th scope="col">Overall</th></tr></thead>
+      <tbody id="rounds"></tbody>
+    </table></div>
+  </details>
+
+  <div class="row"><button type="button" id="again">Play again to narrow it</button>
+  <button type="button" id="fresh" class="quiet">Clear my runs and start fresh</button></div>
+</main>
+
+<script src="js/math.js"></script>
+<script src="js/input.js"></script>
+<script src="js/room.js"></script>
+<script src="js/game.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
