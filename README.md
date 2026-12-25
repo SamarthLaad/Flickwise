@@ -2,7 +2,7 @@
 
 **If you've ever played Valorant, CS2 or any FPS, you know aim is everything, and the wrong sensitivity holds it back.** Flickwise finds the mouse sensitivity you aim best with, in about five minutes, free, in your browser.
 
-**Try it: https://samarthlaad.github.io/flickwise/**
+**Try it: https://samarthlaad.github.io/Flickwise/**
 
 Sensitivity converters tell you what your current number is in another game. Flickwise helps you find the number in the first place. You make small corrections, flick to far targets and track a moving one while the sensitivity secretly changes between rounds. It then recommends a setting for Valorant, CS2, Apex Legends, Overwatch 2 and Fortnite, each scored for how that game plays, and shows why.
 
